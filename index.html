@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>X Mobile</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .phone-container {
+      width: 360px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(15px);
+      border-radius: 25px;
+      box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
+      overflow: hidden;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    header {
+      padding: 30px 20px;
+      text-align: center;
+      background: linear-gradient(135deg, #00f260, #0575e6);
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      font-size: 14px;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    .phone-image {
+      display: flex;
+      justify-content: center;
+      margin: 25px 0;
+    }
+
+    .phone-image img {
+      width: 180px;
+      filter: drop-shadow(0 0 25px rgba(0,255,255,0.6));
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .features {
+      padding: 20px;
+    }
+
+    .feature {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 15px;
+      padding: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .feature:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 15px rgba(0,255,255,0.4);
+    }
+
+    .feature span {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .cta {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .cta button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #00f260, #0575e6);
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0,255,255,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .cta button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0,255,255,0.8);
+    }
+
+    footer {
+      padding: 15px;
+      text-align: center;
+      font-size: 12px;
+      opacity: 0.8;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="phone-container">
+    <header>
+      <h1>NeonX Pro</h1>
+      <p>The Future in Your Hands</p>
+    </header>
+
+    <div class="phone-image">
+      <img src="https://i.imgur.com/9QZ7N6S.png" alt="Mobile Phone">
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <span>⚡ 5G Ultra Speed</span>
+        <span>✔</span>
+      </div>
+      <div class="feature">
+        <span>📸 108MP AI Camera</span>
+        <span>✔</span>
+      </div>
+      <div class="feature">
+        <span>🔋 6000mAh Battery</span>
+        <span>✔</span>
+      </div>
+      <div class="feature">
+        <span>💎 AMOLED Display</span>
+        <span>✔</span>
+      </div>
+    </div>
+
+    <div class="cta">
+      <button>Pre-Order Now</button>
+    </div>
+
+    <footer>
+      © 2026 NeonX Technologies
+    </footer>
+  </div>
+
+</body>
+</html>
