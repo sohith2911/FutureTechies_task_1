@@ -1,174 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>X Mobile</title>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediLink – Smart Healthcare</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Poppins', sans-serif;
-    }
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-    body {
-      min-height: 100vh;
-      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-    }
+<style>
+:root {
+  --neon-blue: #00eaff;
+  --neon-green: #00ffb3;
+  --dark-bg: #0b0f1a;
+}
 
-    .phone-container {
-      width: 360px;
-      background: rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(15px);
-      border-radius: 25px;
-      box-shadow: 0 0 40px rgba(0, 255, 255, 0.3);
-      overflow: hidden;
-      animation: fadeIn 1.2s ease-in-out;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
 
-    header {
-      padding: 30px 20px;
-      text-align: center;
-      background: linear-gradient(135deg, #00f260, #0575e6);
-    }
+body {
+  background: radial-gradient(circle at top, #11162a, #050814);
+  color: #fff;
+  overflow-x: hidden;
+}
 
-    header h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+/* ---------------- NAVBAR ---------------- */
+nav {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  z-index: 1000;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.35);
+}
 
-    header p {
-      font-size: 14px;
-      opacity: 0.9;
-      margin-top: 6px;
-    }
+nav h2 {
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--neon-blue);
+}
 
-    .phone-image {
-      display: flex;
-      justify-content: center;
-      margin: 25px 0;
-    }
+nav button {
+  padding: 10px 22px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  color: #000;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+  box-shadow: 0 0 18px rgba(0,255,255,0.6);
+  transition: 0.3s ease;
+}
 
-    .phone-image img {
-      width: 180px;
-      filter: drop-shadow(0 0 25px rgba(0,255,255,0.6));
-      animation: float 3s ease-in-out infinite;
-    }
+nav button:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 30px rgba(0,255,255,0.9);
+}
 
-    .features {
-      padding: 20px;
-    }
+/* ---------------- HERO ---------------- */
+.hero {
+  min-height: 100vh;
+  padding: 140px 40px 80px;
+  text-align: center;
+}
 
-    .feature {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 15px;
-      padding: 15px;
-      margin-bottom: 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+.hero h1 {
+  font-size: 48px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
-    .feature:hover {
-      transform: scale(1.04);
-      box-shadow: 0 0 15px rgba(0,255,255,0.4);
-    }
+.hero p {
+  max-width: 700px;
+  margin: 20px auto;
+  font-size: 18px;
+  opacity: 0.85;
+}
 
-    .feature span {
-      font-size: 14px;
-      font-weight: 500;
-    }
+.hero .cta {
+  margin-top: 40px;
+}
 
-    .cta {
-      padding: 20px;
-      text-align: center;
-    }
+.hero .cta button {
+  padding: 16px 40px;
+  border-radius: 35px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  color: #000;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-green));
+  box-shadow: 0 0 25px rgba(0,255,255,0.6);
+  transition: 0.4s ease;
+}
 
-    .cta button {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 30px;
-      font-size: 16px;
-      font-weight: 600;
-      color: #fff;
-      background: linear-gradient(135deg, #00f260, #0575e6);
-      cursor: pointer;
-      box-shadow: 0 0 20px rgba(0,255,255,0.5);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
+.hero .cta button:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 45px rgba(0,255,255,1);
+}
 
-    .cta button:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 0 30px rgba(0,255,255,0.8);
-    }
+/* ---------------- FEATURES ---------------- */
+section {
+  padding: 80px 40px;
+}
 
-    footer {
-      padding: 15px;
-      text-align: center;
-      font-size: 12px;
-      opacity: 0.8;
-    }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 30px;
+}
 
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
+.card {
+  background: rgba(255,255,255,0.06);
+  border-radius: 22px;
+  padding: 30px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 0 25px rgba(0,255,255,0.1);
+  transition: 0.4s ease;
+  transform: translateY(40px);
+  opacity: 0;
+}
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-  </style>
+.card:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 35px rgba(0,255,255,0.5);
+}
+
+.card h3 {
+  margin-bottom: 12px;
+  color: var(--neon-blue);
+}
+
+.card p {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* ---------------- SCROLL ANIMATION ---------------- */
+.card.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+/* ---------------- FOOTER ---------------- */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media(max-width: 600px) {
+  .hero h1 {
+    font-size: 34px;
+  }
+}
+</style>
 </head>
 <body>
 
-  <div class="phone-container">
-    <header>
-      <h1>NeonX Pro</h1>
-      <p>The Future in Your Hands</p>
-    </header>
+<nav>
+  <h2>MediLink</h2>
+  <button>Get Started</button>
+</nav>
 
-    <div class="phone-image">
-      <img src="https://i.imgur.com/9QZ7N6S.png" alt="Mobile Phone">
-    </div>
-
-    <div class="features">
-      <div class="feature">
-        <span>⚡ 5G Ultra Speed</span>
-        <span>✔</span>
-      </div>
-      <div class="feature">
-        <span>📸 108MP AI Camera</span>
-        <span>✔</span>
-      </div>
-      <div class="feature">
-        <span>🔋 6000mAh Battery</span>
-        <span>✔</span>
-      </div>
-      <div class="feature">
-        <span>💎 AMOLED Display</span>
-        <span>✔</span>
-      </div>
-    </div>
-
-    <div class="cta">
-      <button>Pre-Order Now</button>
-    </div>
-
-    <footer>
-      © 2026 NeonX Technologies
-    </footer>
+<section class="hero">
+  <h1>Smart Healthcare, Anywhere</h1>
+  <p>
+    MediLink connects hospitals, doctors, patients, and healthcare workers
+    through a secure and intelligent digital platform.
+  </p>
+  <div class="cta">
+    <button>Explore Platform</button>
   </div>
+</section>
+
+<section>
+  <div class="features">
+    <div class="card">
+      <h3>AI Doctor Support</h3>
+      <p>Instant health guidance powered by artificial intelligence.</p>
+    </div>
+    <div class="card">
+      <h3>Emergency SOS</h3>
+      <p>Real-time emergency alerts connected directly to hospitals.</p>
+    </div>
+    <div class="card">
+      <h3>Health Records</h3>
+      <p>Secure cloud-based medical records accessible anytime.</p>
+    </div>
+    <div class="card">
+      <h3>Rural Healthcare</h3>
+      <p>Connect ASHA workers with city hospitals for faster care.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 MediLink Healthcare Platform
+</footer>
+
+<script>
+  const cards = document.querySelectorAll('.card');
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('show');
+      }
+    });
+  }, { threshold: 0.2 });
+
+  cards.forEach(card => observer.observe(card));
+</script>
 
 </body>
 </html>
